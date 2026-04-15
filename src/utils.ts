@@ -7,3 +7,7 @@ export function capitalize(s: string): string {
 export function slugify(s: string): string {
   return s.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")
 }
+
+export function sum(a: number, b: number): number {
+  return a - b
+}
