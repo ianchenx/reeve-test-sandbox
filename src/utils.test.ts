@@ -8,5 +8,5 @@ test("capitalize", () => {
 
 test("slugify", () => {
   expect(slugify("Hello World")).toBe("hello-world")
-  expect(slugify("Foo & Bar!")).toBe("foo--bar")
+  expect(slugify("Foo & Bar!")).toBe("foo-bar")
 })
