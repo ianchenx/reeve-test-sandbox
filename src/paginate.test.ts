@@ -8,9 +8,7 @@ test("page count", () => {
   expect(result.totalPages).toBe(4)
 })
 
-// This test currently fails due to the off-by-one bug.
-// Page 1 should return [1, 2, 3] but returns [4, 5, 6].
-test.skip("page 1 returns first items", () => {
+test("page 1 returns first items", () => {
   const result = getPage(items, 1, 3)
   expect(result.items).toEqual([1, 2, 3])
 })

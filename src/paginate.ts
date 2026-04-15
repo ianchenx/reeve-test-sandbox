@@ -8,10 +8,7 @@ export interface Page<T> {
 
 export function getPage<T>(items: T[], page: number, limit: number): Page<T> {
   const totalPages = Math.ceil(items.length / limit)
-
-  // BUG: offset should be (page - 1) * limit, not page * limit.
-  // Page 1 currently skips the first `limit` items.
-  const offset = page * limit
+  const offset = (page - 1) * limit
 
   return {
     items: items.slice(offset, offset + limit),
