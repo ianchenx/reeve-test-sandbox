@@ -1,12 +1,16 @@
 import { expect, test } from "bun:test"
-import { capitalize, slugify } from "./utils"
+import * as utils from "./utils"
 
 test("capitalize", () => {
-  expect(capitalize("hello")).toBe("Hello")
-  expect(capitalize("")).toBe("")
+  expect(utils.capitalize("hello")).toBe("Hello")
+  expect(utils.capitalize("")).toBe("")
 })
 
 test("slugify", () => {
-  expect(slugify("Hello World")).toBe("hello-world")
-  expect(slugify("Foo & Bar!")).toBe("foo--bar")
+  expect(utils.slugify("Hello World")).toBe("hello-world")
+  expect(utils.slugify("Foo & Bar!")).toBe("foo--bar")
+})
+
+test("greet", () => {
+  expect(utils.greet("Ian")).toBe("Hello, Ian!")
 })
