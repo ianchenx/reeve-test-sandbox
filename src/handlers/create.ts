@@ -1,4 +1,4 @@
-/** Create handler — duplicated email validation (see also update.ts). */
+import { validateEmail } from "./validate-email"
 
 export interface CreateInput {
   name: string
@@ -12,15 +12,9 @@ export interface CreateResult {
 }
 
 export function handleCreate(input: CreateInput): CreateResult {
-  // Duplicated email validation — same logic exists in update.ts
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(input.email)) {
-    return { ok: false, error: "Invalid email format" }
-  }
-  const domain = input.email.split("@")[1]
-  const blockedDomains = ["tempmail.com", "throwaway.io", "fakeinbox.com"]
-  if (blockedDomains.includes(domain)) {
-    return { ok: false, error: `Blocked email domain: ${domain}` }
+  const emailError = validateEmail(input.email)
+  if (emailError) {
+    return { ok: false, error: emailError }
   }
 
   return { ok: true, id: `usr_${Date.now()}` }
